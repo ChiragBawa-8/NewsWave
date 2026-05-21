@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6f7f9"/>
+      <stop offset="100%" stop-color="#eef4ff"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3566ff"/>
+      <stop offset="100%" stop-color="#172fb1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <g transform="translate(60,60)">
+    <rect width="48" height="48" rx="12" fill="url(#brand)"/>
+    <path d="M10 32c4-12 8-12 12 0s8 12 12 0" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none" transform="translate(0,2)"/>
+    <text x="64" y="22" font-family="ui-sans-serif, system-ui, -apple-system" font-size="22" font-weight="700" fill="#0f1115">NewsWave</text>
+    <text x="64" y="42" font-family="ui-sans-serif, system-ui" font-size="11" letter-spacing="3" fill="#818c9f">REAL-TIME NEWSROOM</text>
+  </g>
+  <g transform="translate(60,180)">
+    <text font-family="ui-sans-serif, system-ui" font-size="48" font-weight="700" fill="#0f1115">The world's news,</text>
+    <text y="60" font-family="ui-sans-serif, system-ui" font-size="48" font-weight="700" fill="#0f1115"><tspan fill="#1f47f5">filtered</tspan> your way.</text>
+    <text y="110" font-family="ui-sans-serif, system-ui" font-size="18" fill="#4c5566">Pull live headlines from thousands of publishers.</text>
+    <text y="138" font-family="ui-sans-serif, system-ui" font-size="18" fill="#4c5566">Combine country, category, language, and sentiment.</text>
+  </g>
+  <g transform="translate(60,420)">
+    <rect width="200" height="60" rx="14" fill="white" stroke="#d5dae3"/>
+    <text x="20" y="26" font-family="ui-sans-serif, system-ui" font-size="11" letter-spacing="2" fill="#616c80">COUNTRIES</text>
+    <text x="20" y="48" font-family="ui-sans-serif, system-ui" font-size="14" font-weight="600" fill="#0f1115">3 selected</text>
+    <rect x="220" width="200" height="60" rx="14" fill="white" stroke="#d5dae3"/>
+    <text x="240" y="26" font-family="ui-sans-serif, system-ui" font-size="11" letter-spacing="2" fill="#616c80">CATEGORIES</text>
+    <text x="240" y="48" font-family="ui-sans-serif, system-ui" font-size="14" font-weight="600" fill="#0f1115">Technology</text>
+    <rect x="440" width="200" height="60" rx="14" fill="white" stroke="#d5dae3"/>
+    <text x="460" y="26" font-family="ui-sans-serif, system-ui" font-size="11" letter-spacing="2" fill="#616c80">SENTIMENT</text>
+    <text x="460" y="48" font-family="ui-sans-serif, system-ui" font-size="14" font-weight="600" fill="#0f1115">Positive</text>
+  </g>
+  <g transform="translate(720,140)">
+    <rect width="420" height="420" rx="20" fill="white" stroke="#d5dae3"/>
+    <rect x="0" y="0" width="420" height="220" rx="20" fill="#eef4ff"/>
+    <circle cx="210" cy="110" r="40" fill="#bcd3ff"/>
+    <rect x="24" y="244" width="60" height="14" rx="7" fill="#dae6ff"/>
+    <rect x="92" y="244" width="40" height="14" rx="7" fill="#eceef2"/>
+    <rect x="24" y="276" width="370" height="20" rx="6" fill="#0f1115"/>
+    <rect x="24" y="304" width="320" height="20" rx="6" fill="#0f1115"/>
+    <rect x="24" y="346" width="340" height="12" rx="6" fill="#aeb6c4"/>
+    <rect x="24" y="368" width="280" height="12" rx="6" fill="#aeb6c4"/>
+    <g transform="translate(24,400)">
+      <rect width="86" height="22" rx="11" fill="#ecfdf5"/>
+      <circle cx="14" cy="11" r="4" fill="#10b981"/>
+      <text x="26" y="15" font-family="ui-sans-serif, system-ui" font-size="11" font-weight="600" fill="#047857">Positive</text>
+    </g>
+  </g>
+</svg>
