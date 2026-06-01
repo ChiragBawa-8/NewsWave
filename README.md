@@ -1,104 +1,121 @@
-# NewsWave
+<div align="center">
 
-A polished, production-quality demo of a real-time news fetcher built on
-**Next.js**, **TypeScript**, **Tailwind CSS**, and the
-[NewsData.io](https://newsdata.io/) API.
+# 🌊 NewsWave
 
-NewsWave shows how to wrap a third-party news API into a delightful, modern
-SaaS-style UI: multi-select filter chips with hard limits, graceful handling
-of paid-plan features, auto-refreshing feeds, and a responsive card layout
-that never breaks — even when individual articles are missing fields.
+### A production-quality, open-source **News API** starter built on [NewsData.io](https://newsdata.io/?utm_source=github&utm_medium=readme&utm_campaign=newswave)
+
+Real-time headlines, multi-select filters, sentiment UX, and graceful free-plan handling — in a clean Next.js 14 + TypeScript app you can fork and ship today.
+
+[![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=next.js&logoColor=white)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Powered by NewsData.io](https://img.shields.io/badge/Powered_by-NewsData.io-6D28D9)](https://newsdata.io/?utm_source=github&utm_medium=readme&utm_campaign=newswave)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#-contributing)
+
+[**Get a free API key**](https://newsdata.io/register?utm_source=github&utm_medium=readme&utm_campaign=newswave) · [**API docs**](https://newsdata.io/documentation) · [**Report a bug**](../../issues) · [**Request a feature**](../../issues)
 
 ![NewsWave preview](./public/preview.svg)
 
-## Features
+</div>
 
-- **Latest news, live.** Pulls from the NewsData.io `/latest` endpoint and
-  auto-refreshes every minute (paused while the tab is hidden, resumed on
-  return).
-- **Composable filters.** Multi-select chips for **countries**, **categories**,
-  **languages**, and **sentiment**, each capped at **5 selections** with
-  inline validation messaging and one-click removal.
-- **Keyword search.** A `q=` search input layered on top of any filter combo.
-- **Premium sentiment UX.** When NewsData.io returns sentiment data, each
-  card surfaces a minimal sentiment badge. When the field is missing, the
-  card layout is unchanged — no empty placeholders.
-- **Paid-plan handling.** Free-plan users can still _select_ a sentiment
-  filter; if the API rejects it as paid-only, the request is automatically
-  re-tried without sentiment and a polite notice is shown so the rest of the
-  user's filters still work.
-- **Pagination.** "Load more" button driven by the API's `nextPage` token.
-- **Responsive.** Built mobile-first; works equally well on phone, tablet,
-  and desktop.
-- **SEO-friendly.** Per-page metadata, Open Graph, Twitter cards, favicon,
-  and semantic HTML.
-- **API key stays on the server.** All NewsData.io calls go through a
-  Next.js route handler at `/api/news` — the key never reaches the browser.
+---
 
-## Tech stack
+## ✨ Why NewsWave?
 
-| Layer    | Choice                                                  |
-|----------|---------------------------------------------------------|
-| Runtime  | Next.js 14 App Router · React 18 · TypeScript 5         |
-| Styling  | Tailwind CSS 3 with a custom design palette             |
-| Data     | NewsData.io REST API (proxied server-side)              |
-| Hosting  | Any Node host (Vercel works out of the box)             |
+Wiring a third-party news API into a real product means handling more than a
+`fetch()` call: rate limits, paid-only fields, near-duplicate articles,
+missing data, auto-refresh, and pagination tokens. NewsWave is a reference
+implementation that gets all of that right, so you can copy the patterns into
+your own app instead of rediscovering them.
 
-## Getting started
+- 🛰️ **Latest news, live.** Pulls the NewsData.io [`/latest`](https://newsdata.io/documentation) endpoint and auto-refreshes every 60s (paused while the tab is hidden, resumed on return).
+- 🎛️ **Composable filters.** Multi-select chips for **countries**, **categories**, **languages**, and **sentiment**, each capped at 5 selections with inline validation and one-click removal.
+- 🔎 **Keyword search.** A `q=` search layered on top of any filter combination.
+- 💬 **Premium sentiment UX.** Each card surfaces a minimal sentiment badge when the API returns one — and never breaks layout when it doesn't.
+- 🪙 **Graceful free-plan handling.** Free users can still *select* paid-only filters (e.g. sentiment); if the API rejects them, the request is silently retried without them and a polite notice explains what happened.
+- 📜 **Pagination.** "Load more" driven by the API's `nextPage` token, with client-side de-duplication by `article_id`.
+- 🔐 **API key stays server-side.** Every call is proxied through a Next.js route handler at `/api/news` — the key never reaches the browser.
+- 📱 **Responsive & SEO-friendly.** Mobile-first layout, per-page metadata, Open Graph, Twitter cards, and semantic HTML.
 
-### 1. Install
+## 🚀 Quick start
 
 ```bash
+# 1. Clone & install
+git clone https://github.com/your-org/newswave.git
+cd newswave
 npm install
-```
 
-### 2. Configure
-
-```bash
+# 2. Add your free NewsData.io API key
 cp .env.example .env.local
-# then edit .env.local
+# edit .env.local → NEWSDATA_API_KEY=pub_xxxxxxxxxxxx
+
+# 3. Run
+npm run dev          # → http://localhost:3000
 ```
 
-Set `NEWSDATA_API_KEY` to a key from <https://newsdata.io/register>. The
-free tier is enough to explore the app — paid-only features like
-`sentiment` filtering will gracefully degrade.
+> Don't have a key yet? [**Register for free**](https://newsdata.io/register?utm_source=github&utm_medium=readme&utm_campaign=newswave) — the free tier is enough to explore the whole app. Paid-only features degrade gracefully.
 
-### 3. Run
+### Scripts
 
-```bash
-npm run dev
+| Command | What it does |
+|---------|--------------|
+| `npm run dev` | Start the dev server at `localhost:3000` |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Lint with `eslint-config-next` |
+| `npm run type-check` | `tsc --noEmit` type check |
+
+### Environment variables
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `NEWSDATA_API_KEY` | ✅ | Your key from [newsdata.io/register](https://newsdata.io/register) |
+| `NEWSDATA_BASE_URL` | — | Override the API base (defaults to `https://newsdata.io/api/1`) |
+
+## 🧰 Tech stack
+
+| Layer | Choice |
+|-------|--------|
+| Runtime | Next.js 14 App Router · React 18 · TypeScript 5 |
+| Styling | Tailwind CSS 3 with a custom design palette |
+| Data | [NewsData.io](https://newsdata.io/) REST API (proxied server-side) |
+| Hosting | Any Node host ([Vercel](https://vercel.com/new) works out of the box) |
+
+## 🏗️ How it works
+
+The browser never talks to NewsData.io directly. Requests flow through three layers
+so the API key stays secret and free-plan limits are handled in one place:
+
+```
+Browser ── /api/news?countries=us&categories=tech ──▶  Next.js route handler
+   ▲                                                         │
+   │                                                         ▼
+   │                                              lib/news-api.ts  (reads API key,
+   └────────── JSON: { articles, nextPage, ... } ◀──          renames params, retries)
+                                                              │
+                                                              ▼
+                                                  https://newsdata.io/api/1/latest
 ```
 
-Open <http://localhost:3000>.
-
-### 4. Build for production
-
-```bash
-npm run build
-npm run start
-```
-
-## Project structure
+Note the param shapes differ on purpose: the client↔route boundary uses **plural**
+keys (`countries`, `categories`…) while the route→NewsData.io boundary uses the API's
+**singular** keys (`country`, `category`…).
 
 ```
 app/
-  api/news/route.ts     # server-side proxy to NewsData.io
+  api/news/route.ts     # server-side proxy + input validation
   layout.tsx            # SEO metadata, fonts, root layout
   page.tsx              # composes Hero + NewsExperience
-  globals.css           # Tailwind + design tokens
 components/
+  NewsExperience.tsx    # stateful client component composing the feed
   FilterBar.tsx         # filter section with chip-style multi-selects
   MultiSelect.tsx       # reusable multi-select with max-N validation
   NewsCard.tsx          # responsive article card + skeleton
-  NewsGrid.tsx          # responsive grid wrapper
-  NewsExperience.tsx    # stateful client component composing the feed
-  SentimentBadge.tsx    # minimal sentiment chip (only rendered if present)
-  StatusBar.tsx         # live "auto-refreshing" status
-  Header.tsx / Hero.tsx / Footer.tsx
-  ErrorBanner.tsx / EmptyState.tsx
-  icons.tsx             # tiny stroke icon set
+  SentimentBadge.tsx    # minimal sentiment chip (only when present)
+  ...                   # Header, Hero, Footer, StatusBar, ErrorBanner, EmptyState, icons
 hooks/
-  useNewsFeed.ts        # data-fetching, auto-refresh, pagination
+  useNewsFeed.ts        # data-fetching, auto-refresh, pagination, abort handling
 lib/
   news-api.ts           # NewsData.io client + paid-feature retry logic
   options.ts            # curated filter option lists
@@ -107,39 +124,92 @@ types/
   news.ts               # API response types + filter contract
 ```
 
-## Filter rules
+## 🔌 The NewsData.io API at a glance
 
-Each filter type (`countries`, `categories`, `languages`, `sentiments`)
-enforces a hard maximum of **5 selections** in three places:
+NewsWave only uses `/latest`, but the same proxy + retry pattern works for every
+NewsData.io endpoint. Use this as a quick map when extending the app:
 
-1. **UI** — the multi-select disables additional options once the limit
-   is reached and surfaces an inline message.
-2. **Hook** — selections beyond the limit are clamped before the request.
-3. **Server route** — `/api/news` returns `400` if a client sends more
-   than 5 values for any filter (defense in depth).
+| Endpoint | Path | Purpose |
+|----------|------|---------|
+| **Latest** | `/api/1/latest` | Breaking & recent news (up to the past 48h) |
+| **Crypto** | `/api/1/crypto` | Cryptocurrency & blockchain news (`coin=btc`, `tag`, `sentiment`) |
+| **Market** | `/api/1/market` | Financial / stock-market news with financial sentiment (`symbol`, `tag`) |
+| **Archive** | `/api/1/archive` | Historical news by date range (`from_date`, `to_date`) |
+| **Sources** | `/api/1/sources` | Discover available publishers / domains |
+| **Count** | `/api/1/count` | Article counts over time without fetching bodies (`interval=day\|hour`) |
 
-## Sentiment handling
+### `/latest` query parameters
 
-- The sentiment filter is _always_ selectable in the UI. The hint copy
-  notes that it's a paid NewsData.io feature.
-- The server first attempts the request with the user's sentiment
-  selection. If NewsData.io responds with an error mentioning
-  `sentiment`, the server retries the same request **without** the
-  sentiment param and attaches a `paidFeatureWarnings` entry to the
-  response.
-- The UI surfaces a small amber notice ("we dropped that filter for this
-  request") so the user understands what happened — but the rest of
-  their filters still take effect.
-- Individual cards only render the sentiment badge when the API actually
-  returns a sentiment value for that article. Missing sentiment never
-  breaks card layout.
+| Parameter | Values | Notes |
+|-----------|--------|-------|
+| `q` / `qInTitle` / `qInMeta` | keywords | Full-text / title-only / meta search |
+| `country` | ISO codes (`us`, `gb`…) | 5 max (Free/Basic), 10 (Pro/Corporate) |
+| `category` | 18 categories (`business`, `politics`…) | 5 / 10 max by plan |
+| `language` | ISO codes (`en`, `hi`…) | 5 / 10 max by plan |
+| `domain` / `domainurl` | publisher domains | 5 / 10 max by plan |
+| `tag` | AI-classified tags | Paid |
+| `sentiment` | `positive` `neutral` `negative` | Paid |
+| `region` | city/country | Paid |
+| `timeframe` | `1`–`48` (hours) or `1m`–`2880m` | Recency window |
+| `prioritydomain` | `top` `medium` `low` | Surface higher-authority sources |
+| `timezone` | IANA (`Asia/Dubai`) | — |
+| `full_content` / `image` / `video` | `0` / `1` | Toggle heavy / media-bearing articles |
+| `removeduplicate` | `1` | Drop near-duplicate stories |
+| `size` | `1`–`10` (Free), `1`–`50` (paid) | Page size |
+| `page` | `nextPage` token | Cursor pagination |
+| `sort` | `pubdate` `pubdateasc` `relevancy` `source` | Result ordering |
 
-## Deployment
+### Free vs. paid, at a glance
+
+| | Free | Paid |
+|--|------|------|
+| Filters per type | 5 | 10 |
+| Page size | 10 | up to 50 |
+| Freshness | ~12h delay | real-time |
+| `sentiment`, `tag`, `region`, archive depth | limited / locked | unlocked |
+
+> 📖 Always check the [official documentation](https://newsdata.io/documentation) for the authoritative, up-to-date parameter list and plan limits.
+
+## 🗺️ Roadmap & good first issues
+
+Ideas we'd love help with — open a PR! See [Suggested features](#-contributing) below.
+
+- [ ] **Crypto & Market tabs** — reuse the proxy for `/crypto` and `/market` endpoints
+- [ ] **Shareable filters** — sync the active filter set to the URL query string
+- [ ] **Infinite scroll** — intersection-observer alternative to "Load more"
+- [ ] **Saved searches & "read later"** — persist to `localStorage`
+- [ ] **Dark mode** — the design tokens are already in place
+- [ ] **Source/domain filter** — add a `domain` multi-select
+- [ ] **Article detail drawer** — `full_content=1` view without leaving the page
+- [ ] **Tests** — Vitest + React Testing Library for the hook and route handler
+- [ ] **i18n** — translate the UI to match the `language` filter
+
+## 🤝 Contributing
+
+Contributions are welcome and appreciated! To get started:
+
+1. Fork the repo and create a branch: `git checkout -b feat/my-feature`
+2. Make your change and run `npm run lint && npm run type-check`
+3. Open a pull request describing what and why
+
+Found a bug or have an idea? [Open an issue](../../issues). If NewsWave helps you,
+a ⭐ on the repo goes a long way.
+
+## 📦 Deployment
 
 Deploy on [Vercel](https://vercel.com/new) — add `NEWSDATA_API_KEY` as an
-environment variable and you're done. Any Node host that supports
-Next.js will work.
+environment variable and you're done. Any Node host that supports Next.js works.
 
-## License
+## 📄 License
 
-MIT
+Licensed under the **Apache License 2.0** — see [LICENSE](./LICENSE) and [NOTICE](./NOTICE).
+
+<div align="center">
+
+---
+
+Built with ☕ and the [NewsData.io News API](https://newsdata.io/?utm_source=github&utm_medium=readme&utm_campaign=newswave).
+
+⭐ **Star this repo** if it saved you time · [Get your free API key](https://newsdata.io/register?utm_source=github&utm_medium=readme&utm_campaign=newswave)
+
+</div>
