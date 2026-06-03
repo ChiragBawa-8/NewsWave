@@ -102,3 +102,13 @@ export function SparkleIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export function HistoryIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...baseProps} {...props}>
+      <path d="M3 3v5h5" />
+      <path d="M3.05 13a9 9 0 1 0 2.13-5.66L3 8" />
+      <polyline points="12 7 12 12 15 14" />
+    </svg>
+  );
+}

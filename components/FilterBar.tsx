@@ -9,8 +9,15 @@ import {
 } from "@/lib/options";
 import type { NewsFilters, Sentiment } from "@/types/news";
 import { MAX_FILTER_SELECTIONS } from "@/types/news";
+import { useSearchHistory } from "@/hooks/useSearchHistory";
 import { MultiSelect } from "./MultiSelect";
-import { CloseIcon, RefreshIcon, SearchIcon, SparkleIcon } from "./icons";
+import {
+  CloseIcon,
+  HistoryIcon,
+  RefreshIcon,
+  SearchIcon,
+  SparkleIcon,
+} from "./icons";
 import { classNames } from "@/lib/utils";
 
 interface FilterBarProps {
@@ -31,6 +38,7 @@ export function FilterBar({
   sentimentLocked,
 }: FilterBarProps) {
   const [draftQuery, setDraftQuery] = useState(filters.query);
+  const { history, addTerm, removeTerm, clearHistory } = useSearchHistory();
 
   const update = <K extends keyof NewsFilters>(key: K, value: NewsFilters[K]) => {
     onChange({ ...filters, [key]: value });
@@ -43,9 +51,16 @@ export function FilterBar({
     filters.sentiments.length +
     (filters.query ? 1 : 0);
 
+  const runSearch = (rawQuery: string) => {
+    const query = rawQuery.trim();
+    setDraftQuery(query);
+    onChange({ ...filters, query });
+    if (query) addTerm(query);
+  };
+
   const submitSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    onChange({ ...filters, query: draftQuery.trim() });
+    runSearch(draftQuery);
   };
 
   return (
@@ -103,6 +118,54 @@ export function FilterBar({
           )}
         </div>
       </div>
+
+      {history.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-ink-400">
+            <HistoryIcon className="h-3.5 w-3.5" />
+            Recent searches
+          </span>
+          {history.map((term) => {
+            const active = filters.query.toLowerCase() === term.toLowerCase();
+            return (
+              <span
+                key={term}
+                className={classNames(
+                  "group inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition",
+                  active
+                    ? "border-brand-300 bg-brand-50 text-brand-700"
+                    : "border-ink-200 bg-white text-ink-600 hover:border-ink-300 hover:bg-ink-50"
+                )}
+              >
+                <button
+                  type="button"
+                  onClick={() => runSearch(term)}
+                  className="inline-flex items-center gap-1"
+                  title={`Search \u201c${term}\u201d`}
+                >
+                  <SearchIcon className="h-3 w-3 opacity-60" />
+                  <span className="max-w-[12rem] truncate">{term}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => removeTerm(term)}
+                  className="rounded-full p-0.5 text-ink-400 transition hover:bg-ink-200/60 hover:text-ink-700"
+                  aria-label={`Remove \u201c${term}\u201d from search history`}
+                >
+                  <CloseIcon className="h-3 w-3" />
+                </button>
+              </span>
+            );
+          })}
+          <button
+            type="button"
+            onClick={clearHistory}
+            className="text-xs font-medium text-ink-400 underline-offset-4 transition hover:text-ink-700 hover:underline"
+          >
+            Clear history
+          </button>
+        </div>
+      )}
 
       <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <MultiSelect
